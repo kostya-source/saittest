@@ -34,29 +34,11 @@ function addTask() {
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
     checkbox.className = 'task-checkbox';
-    checkbox.addEventListener('change', () => {
-        li.classList.toggle('completed', checkbox.checked);
-        if (checkbox.checked) {
-            doneCount++;
-        } else {
-            doneCount--;
-        }
-        stats.textContent = `Всего: ${count} | Сделано: ${doneCount}`;
-        saveTasks();
-    });
 
     const deleteBtn = document.createElement('button');
     deleteBtn.textContent = 'Удалить';
     deleteBtn.className = 'delete';
-    deleteBtn.addEventListener('click', () => {
-        if (li.classList.contains('completed')) {
-            doneCount--;
-        }
-        li.remove();
-        count--;
-        stats.textContent = `Всего: ${count} | Сделано: ${doneCount}`;
-        saveTasks();
-    });
+
     li.prepend(checkbox);
     li.append(deleteBtn);
     list.append(li);
@@ -71,11 +53,13 @@ add.addEventListener('click', addTask);
 
 taskInput.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') {
+    event.preventDefault();
     addTask();
   }
 });
 
-// Функция сохранения списка и состояния галочек
+
+//код для загрузки на гит хаб ↓↓↓↓↓ Сохранение и загрузка задач в память браузера (писал ии)
 function saveTasks() {
   document.querySelectorAll('.task-checkbox').forEach(cb => {
     if (cb.checked) cb.setAttribute('checked', 'checked');
@@ -84,7 +68,7 @@ function saveTasks() {
   localStorage.setItem('my_tasks', list.innerHTML);
 }
 
-// Загружаем сохраненные задачи при открытии страницы
+
 const saved = localStorage.getItem('my_tasks');
 if (saved) {
   list.innerHTML = saved;
