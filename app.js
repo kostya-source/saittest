@@ -6,8 +6,11 @@ const add = document.getElementById('add');
 const listLevel = document.getElementById('list-level')
 const listWork = document.getElementById('list-work')
 
-let count = 0
-let doneCount = 0;
+function updateStats() {
+  const total = list.querySelectorAll('li').length;
+  const done = list.querySelectorAll('.task-checkbox:checked').length;
+  stats.textContent = `Всего: ${total} | Сделано: ${done}`;
+}
 
 
 function addTask() {
@@ -43,8 +46,7 @@ function addTask() {
     li.append(deleteBtn);
     list.append(li);
     saveTasks();
-    count++;
-    stats.textContent = `Всего: ${count} | Сделано: ${doneCount}`;
+    updateStats()
     taskInput.value = '';
     taskInput.focus();
   }
@@ -72,32 +74,26 @@ function saveTasks() {
 const saved = localStorage.getItem('my_tasks');
 if (saved) {
   list.innerHTML = saved;
-  count = list.querySelectorAll('li').length;
-  doneCount = list.querySelectorAll('.task-checkbox:checked').length;
-  stats.textContent = `Всего: ${count} | Сделано: ${doneCount}`;
+  updateStats();
 }
+
 
 list.addEventListener('click', (e) => {
   const li = e.target.closest('li');
   if (!li) return;
 
   if (e.target.classList.contains('delete')) {
-    if (li.classList.contains('completed')) doneCount--;
     li.remove();
-    count--;
-    stats.textContent = `Всего: ${count} | Сделано: ${doneCount}`;
+    updateStats();
     saveTasks();
   }
 
   if (e.target.classList.contains('task-checkbox')) {
     li.classList.toggle('completed', e.target.checked);
-    doneCount = list.querySelectorAll('.task-checkbox:checked').length;
-    stats.textContent = `Всего: ${count} | Сделано: ${doneCount}`;
+    updateStats();
     saveTasks();
   }
 });
-
-
 
 
 
