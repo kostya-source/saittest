@@ -42,6 +42,7 @@ function addTask() {
             doneCount--;
         }
         stats.textContent = `Всего: ${count} | Сделано: ${doneCount}`;
+        saveTasks();
     });
 
     const deleteBtn = document.createElement('button');
@@ -54,10 +55,12 @@ function addTask() {
         li.remove();
         count--;
         stats.textContent = `Всего: ${count} | Сделано: ${doneCount}`;
+        saveTasks();
     });
     li.prepend(checkbox);
     li.append(deleteBtn);
     list.append(li);
+    saveTasks();
     count++;
     stats.textContent = `Всего: ${count} | Сделано: ${doneCount}`;
     taskInput.value = '';
@@ -69,6 +72,44 @@ add.addEventListener('click', addTask);
 taskInput.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') {
     addTask();
+  }
+});
+
+// Функция сохранения списка и состояния галочек
+function saveTasks() {
+  document.querySelectorAll('.task-checkbox').forEach(cb => {
+    if (cb.checked) cb.setAttribute('checked', 'checked');
+    else cb.removeAttribute('checked');
+  });
+  localStorage.setItem('my_tasks', list.innerHTML);
+}
+
+// Загружаем сохраненные задачи при открытии страницы
+const saved = localStorage.getItem('my_tasks');
+if (saved) {
+  list.innerHTML = saved;
+  count = list.querySelectorAll('li').length;
+  doneCount = list.querySelectorAll('.task-checkbox:checked').length;
+  stats.textContent = `Всего: ${count} | Сделано: ${doneCount}`;
+}
+
+list.addEventListener('click', (e) => {
+  const li = e.target.closest('li');
+  if (!li) return;
+
+  if (e.target.classList.contains('delete')) {
+    if (li.classList.contains('completed')) doneCount--;
+    li.remove();
+    count--;
+    stats.textContent = `Всего: ${count} | Сделано: ${doneCount}`;
+    saveTasks();
+  }
+
+  if (e.target.classList.contains('task-checkbox')) {
+    li.classList.toggle('completed', e.target.checked);
+    doneCount = list.querySelectorAll('.task-checkbox:checked').length;
+    stats.textContent = `Всего: ${count} | Сделано: ${doneCount}`;
+    saveTasks();
   }
 });
 
