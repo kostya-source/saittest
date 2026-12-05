@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер Задач</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Трекер задач</h1>
+    <!-- Форма -->
+        <form id="key" class="forma">
+                <input id="task-input" type="text" class="task" placeholder="Введите новую задачу" maxlength="38" required>
+
+            <select id="list-work" class="list-work">
+                <option value="Учеба">Учеба</option>
+                <option value="Личное">Личное</option>
+                <option value="Покупки">Покупки</option>
+            </select>
+
+            <select id="list-level" class="list-level">
+                <option value="Высокий">Высокий</option>
+                <option value="Средний">Средний</option>
+                <option value="Низкий">Низкий</option>
+            </select>
+
+            <button id='add' type="button">Добавить</button>
+
+            <p id="stats" class="stats"> Всего: 0 | Сделано: 0 </p>
+
+        </form>
+    </div>
+
+    <ul id="list" class="list"></ul>
+
+    <script src="app.js"></script>
+</body>
+</html>
