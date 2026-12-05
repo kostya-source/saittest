@@ -18,13 +18,15 @@ body {
     background-color: #28292b;
     padding: 24px;
     border-radius: 12px;
-    width: 600px;
+    width: 100%;
     height: auto;
     margin-top: 40px;
+    max-width: 600px;
 }
 
 .list {
-    width: 600px;
+    width: 100%;
+    max-width: 600px;
     list-style: none;
     margin-top: 16px;
     padding: 0;
@@ -111,4 +113,28 @@ body {
     color: #129642; 
 }
 
+/* мобайл */
+@media (max-width: 600px) {
+    .container {
+        margin-top: 16px;
+        padding: 16px;
+    }
+
+    .task {
+        width: 100%;
+    }
+
+    .list-work,
+    .list-level {
+        flex: 1;
+    }
+
+    #add {
+        width: 100%;
+    }
+
+    .task-text {
+        word-break: break-word;
+    }
+}
 
